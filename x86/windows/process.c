@@ -1988,7 +1988,9 @@ int __clone_process_wow64fix()
 	 * (RTL_USER_PROCESS_INFORMATION.Process). */
 	rtlclone_rva = 0xbaa60;
 	lock_rva = 0x12d52c;
-	lock_addr = RtlCloneUserProcess - rtlclone_rva + lock_rva;
+	/* The RVAs count bytes, so the sum is taken on the address as an
+	 * integer: C defines no arithmetic on a function pointer. */
+	lock_addr = (int)RtlCloneUserProcess - rtlclone_rva + lock_rva;
 	zero = calloc(1, 4);
 	zero[0] = 0;
 	wrote = calloc(1, 4);
